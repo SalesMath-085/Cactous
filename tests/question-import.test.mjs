@@ -30,6 +30,17 @@ test('rejects malformed questions and duplicate IDs before publishing',()=>{
  for(const bad of [[],[question,question],[{...question,answer:5}],[{...question,answer:'A'}],[{...question,options:['A']}],[{...question,explanation:''}]]) assert.throws(()=>validateImport(bad));
  assert.equal(validateImport([question])[0].topic,'Fundamentos');
 });
+test('keeps the original question materials and validates references to figures and previous options',()=>{
+ const diagram = {src:'/question-figures/pp4-canvas.png',alt:'Dois diagramas de classes.'};
+ const previousChoices = [0,2,1,3,null];
+ const instruction = 'Considere as figuras.';
+ const [validated] = validateImport([{...question,diagram,instruction,previousChoices}]);
+ assert.deepEqual(validated.diagram,diagram);
+ assert.deepEqual(validated.previousChoices,previousChoices);
+ assert.equal(validated.instruction,instruction);
+ assert.throws(()=>validateImport([{...question,diagram:{...diagram,src:'//example.com/diagram.png'}}]));
+ assert.throws(()=>validateImport([{...question,previousChoices:[0,0,1,3,null]}]));
+});
 test('publishes file and index in one commit, preserving existing data',async()=>{
  const mock=githubMock();const result=await publishQuestions(request(),mock.fetcher);assert.equal(result.status,201);
  const data=await result.json();assert.equal(data.set.questions.length,1);assert.match(data.commitUrl,/new-commit$/);

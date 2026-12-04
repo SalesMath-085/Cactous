@@ -16,12 +16,23 @@ export function validateImport(data) {
     if (typeof q.explanation !== 'string' || !q.explanation.trim()) throw new Error(`${label}: explicação vazia.`);
     if (q.tags !== undefined && (!Array.isArray(q.tags) || !q.tags.length || q.tags.length > 20 || q.tags.some(tag => typeof tag !== 'string' || !tag.trim() || tag.trim().length > 80))) throw new Error(`${label}: tags deve conter de 1 a 20 assuntos de até 80 caracteres.`);
     const tags = [...new Set((q.tags || [typeof q.topic === 'string' && q.topic.trim() || 'Fundamentos']).map(tag => tag.trim()))];
-    for (const key of ['source', 'topic', 'difficulty', 'code', 'wrong', 'context', 'note', 'block']) if (q[key] !== undefined && typeof q[key] !== 'string') throw new Error(`${label}: ${key} deve ser texto.`);
+    for (const key of ['source', 'topic', 'difficulty', 'code', 'wrong', 'context', 'instruction', 'note', 'block']) if (q[key] !== undefined && typeof q[key] !== 'string') throw new Error(`${label}: ${key} deve ser texto.`);
+    if (q.diagram !== undefined) {
+      const { src, alt } = q.diagram ?? {};
+      if (typeof src !== 'string' || !/^\/question-figures\/[a-z0-9-]+\.png$/.test(src) ||
+        typeof alt !== 'string' || !alt.trim()) throw new Error(`${label}: diagrama inválido.`);
+    }
+    if (q.previousChoices !== undefined && (!Array.isArray(q.previousChoices) ||
+      q.previousChoices.length !== q.options.length ||
+      q.previousChoices.some(choice => choice !== null && (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length)) ||
+      new Set(q.previousChoices.filter(choice => choice !== null)).size !== q.previousChoices.filter(choice => choice !== null).length)) {
+      throw new Error(`${label}: correspondência entre alternativas inválida.`);
+    }
     if (q.references !== undefined && (!Array.isArray(q.references) || q.references.some(ref => {
       if (!ref || typeof ref.file !== 'string' || !['string','number'].includes(typeof ref.question) || typeof ref.url !== 'string') return true;
       try { return !['https:','http:'].includes(new URL(ref.url).protocol); } catch { return true; }
     }))) throw new Error(`${label}: referências inválidas.`);
-    const extras = Object.fromEntries(['code','wrong','context','note','block','references'].filter(key => q[key] !== undefined).map(key => [key,q[key]]));
+    const extras = Object.fromEntries(['code','wrong','context','instruction','diagram','previousChoices','note','block','references'].filter(key => q[key] !== undefined).map(key => [key,q[key]]));
     return { id: q.id, prompt: q.prompt.trim(), options: q.options.map(x => x.trim()), answer: q.answer, explanation: q.explanation.trim(), source: q.source?.trim() || 'Questões importadas', topic: q.topic?.trim() || tags[0], tags, difficulty: q.difficulty?.trim() || 'Médio', ...extras };
   });
 }

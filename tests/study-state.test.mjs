@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sanitizeProgress, reconcileProgress, quizPosition, loadStudyState, readStored, writeStored } from '../src/data/study-state.js';
+import { sanitizeProgress, reconcileProgress, recordAnswer, quizPosition, loadStudyState, readStored, writeStored } from '../src/data/study-state.js';
 import { validateIndex, fetchQuestionSets, mergePublishedSets } from '../src/data/question-sets.js';
 import { questions } from '../src/data/questions.js';
 import { validateImport } from '../worker/index.js';
@@ -23,6 +23,18 @@ test('skipping never counts as answering and returning restores the actual answe
   assert.equal(quizPosition(pool,{questionId:'c'},progress).selected,null);
   assert.equal(quizPosition(pool,{questionId:'a',selected:0},progress).selected,1);
   assert.equal(quizPosition(pool,{questionId:'removed'},progress).selected,1);
+});
+
+test('restored options remap saved choices and reopen answers without an equivalent option', () => {
+  const moved = {...q('moved'), answer:3, previousChoices:[0,3,4,1,2]};
+  const replaced = {...q('replaced'), previousChoices:[0,null,2,3,4]};
+  const old = reconcileProgress({moved:{choice:1,correct:true},replaced:{choice:1}}, [moved,replaced]);
+  assert.equal(old.moved.choice,3);
+  assert.equal(old.moved.correct,true);
+  assert.equal(old.replaced,undefined);
+  const saved = sanitizeProgress({moved:recordAnswer(moved,3)});
+  assert.equal(reconcileProgress(saved,[moved]).moved.choice,3);
+  assert.equal(reconcileProgress(saved,[moved]).moved.correct,true);
 });
 
 test('every error can be retried without revealing its old answer', () => {

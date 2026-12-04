@@ -2,6 +2,7 @@ import { isCorrectAnswer } from './answer.js';
 
 export const DEFAULT_SET_ID = 'sessao-de-estudos';
 export const LOCAL_SET_ID = '__local_questions__';
+const RESTORED_OPTION_VERSION = 2;
 const record = value => value && typeof value === 'object' && !Array.isArray(value);
 export const own = (value, key) => record(value) && Object.hasOwn(value, key) ? value[key] : undefined;
 
@@ -19,15 +20,29 @@ export function sanitizeProgress(saved) {
   return Object.fromEntries(Object.entries(record(saved) ? saved : {}).filter(([, entry]) =>
     record(entry) && Number.isInteger(entry.choice) && entry.choice >= 0 && entry.choice < 5
   ).map(([id, entry]) => [id, { choice: entry.choice, correct: entry.correct === true,
+    ...(entry.optionVersion === RESTORED_OPTION_VERSION ? { optionVersion: RESTORED_OPTION_VERSION } : {}),
     ...(Number.isFinite(entry.answeredAt) ? { answeredAt: entry.answeredAt } : {}) }]));
+}
+
+export function recordAnswer(question, choice) {
+  return {
+    choice,
+    correct: isCorrectAnswer(question, choice),
+    answeredAt: Date.now(),
+    ...(question.previousChoices ? { optionVersion: RESTORED_OPTION_VERSION } : {})
+  };
 }
 
 export function reconcileProgress(saved, questions) {
   const result = Object.create(null);
   for (const question of questions) {
     const entry = own(saved, question.id);
-    if (entry && Number.isInteger(entry.choice) && entry.choice >= 0 && entry.choice < question.options.length) {
-      result[question.id] = { ...entry, correct: isCorrectAnswer(question, entry.choice) };
+    if (!entry) continue;
+    const choice = question.previousChoices && entry.optionVersion !== RESTORED_OPTION_VERSION
+      ? question.previousChoices[entry.choice]
+      : entry.choice;
+    if (Number.isInteger(choice) && choice >= 0 && choice < question.options.length) {
+      result[question.id] = { ...entry, choice, correct: isCorrectAnswer(question, choice) };
     }
   }
   return result;

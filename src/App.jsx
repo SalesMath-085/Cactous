@@ -9,7 +9,7 @@ import { sanitizeBookmarks, toggleBookmark, markedQuestions, sessionAfterUnmark 
 
 import { validateImport } from '../worker/index.js';
 import { fetchQuestionSets, mergePublishedSets } from './data/question-sets.js';
-import { LOCAL_SET_ID, own, readStored, writeStored, sanitizeProgress, reconcileProgress, loadStudyState, quizPosition } from './data/study-state.js';
+import { LOCAL_SET_ID, own, readStored, writeStored, sanitizeProgress, reconcileProgress, recordAnswer, loadStudyState, quizPosition } from './data/study-state.js';
 
 const Icon = ({ name, size = 21 }) => {
   const paths = {
@@ -84,9 +84,8 @@ function Quiz({ questions, progress, setProgress, setView, filterIds, session, s
 
   const answer = (choice) => {
     if (revealed) return;
-    const correct = isCorrectAnswer(question, choice);
     setSession(current => ({ ...current, questionId: question.id, ...(reviewing ? { answers: { ...current.answers, [question.id]: choice } } : {}) }));
-    setProgress(prev => ({ ...prev, [question.id]: { choice, correct, answeredAt: Date.now() } }));
+    setProgress(prev => ({ ...prev, [question.id]: recordAnswer(question, choice) }));
   };
 
   const next = () => {
@@ -128,8 +127,10 @@ function Quiz({ questions, progress, setProgress, setView, filterIds, session, s
             <QuestionPrompt text={question.prompt}/>
             {question.context && <p>{question.context}</p>}
             {question.note && <p className="source-note">{question.note}</p>}
-            {question.references?.length > 0 && <p className="source-note">No PDF: {question.references.map((ref, index) => <span key={ref.url}>{index > 0 && " · "}<a href={ref.url} target="_blank" rel="noreferrer">{ref.file} · questão {ref.question}</a></span>)}</p>}
+            {question.references?.length > 0 && <p className="source-note">Fonte: {question.references.map((ref, index) => <span key={`${ref.url}-${ref.question}`}>{index === 1 ? ' · Outras versões: ' : index > 1 ? ' · ' : ''}<a href={ref.url} target="_blank" rel="noreferrer">{ref.file} · questão {ref.question}</a></span>)}</p>}
+            {question.diagram && <img className="question-diagram" src={question.diagram.src} alt={question.diagram.alt}/>}
             {question.code && <pre><code>{question.code}</code></pre>}
+            {question.instruction && <p className="question-instruction">{question.instruction}</p>}
             <div className="options" role="radiogroup" aria-label="Alternativas">
               {question.options.map((option, i) => {
                 const state = revealed ? (isCorrectAnswer(question, i) ? 'correct' : i === selected ? 'wrong' : '') : selected === i ? 'selected' : '';
