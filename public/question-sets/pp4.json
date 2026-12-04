@@ -1,0 +1,1047 @@
+[
+  {
+    "id": "pp4-1-q1",
+    "source": "simulado 4 prova, Q1 · Sim_poo, Q5",
+    "topic": "Coesão e acoplamento",
+    "tags": [
+      "Coesão e acoplamento"
+    ],
+    "prompt": "Qual afirmação sobre coesão e acoplamento está correta?",
+    "options": [
+      "Acoplamento mede quantos objetos uma classe cria.",
+      "Coesão exige que os atributos sejam estáticos.",
+      "Baixo acoplamento reduz dependências entre classes.",
+      "Forte acoplamento costuma facilitar o reúso.",
+      "Alta coesão significa reunir o maior número de responsabilidades."
+    ],
+    "answer": 2,
+    "explanation": "Baixo acoplamento reduz dependências entre classes. Alta coesão concentra atributos e métodos em uma responsabilidade bem definida.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-1-q2",
+    "source": "simulado 4 prova, Q2",
+    "topic": "Classes abstratas",
+    "tags": [
+      "Classes abstratas",
+      "Construtores"
+    ],
+    "prompt": "Considere estas afirmações sobre classes abstratas em Java:\nI. Podem ser instanciadas diretamente se tiverem construtor.\nII. Podem declarar construtores.\nIII. Podem declarar atributos.\nIV. Todos os seus métodos precisam ser abstratos.\nQuais estão corretas?",
+    "options": [
+      "II, III e IV",
+      "Todas",
+      "II e III",
+      "I, III e IV",
+      "I e II"
+    ],
+    "answer": 2,
+    "explanation": "Não se instancia diretamente uma classe abstrata. Ela pode ter construtor, atributos e métodos concretos.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-1-q3",
+    "source": "simulado 4 prova, Q3",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções"
+    ],
+    "prompt": "Qual declaração cria uma exceção personalizada não verificada em Java?",
+    "options": [
+      "class AcessoNegadoException implements Exception {}",
+      "class AcessoNegadoException {}",
+      "class AcessoNegadoException extends Exception {}",
+      "class AcessoNegadoException extends RuntimeException {}",
+      "class AcessoNegadoException extends Object {}"
+    ],
+    "answer": 3,
+    "explanation": "Uma subclasse de RuntimeException é unchecked. Estender Exception diretamente criaria uma exceção checked.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-1-q4",
+    "source": "simulado 4 prova, Q4",
+    "topic": "Banco de dados",
+    "tags": [
+      "Banco de dados",
+      "JDBC"
+    ],
+    "prompt": "A tabela personagens tem as colunas id, apelido, nome e filme, nessa ordem. Os registros, em ordem de id, são Starlord (Peter Quill), Groot (I Am Groot) e Rocket (Rocket Raccoon). Com uma conexão JDBC válida, o que o trecho imprime?",
+    "options": [
+      "nome;nome;nome;",
+      "Lança SQLException",
+      "Peter Quill;I Am Groot;Rocket Raccoon;",
+      "1;2;3;",
+      "Starlord;Groot;Rocket;"
+    ],
+    "answer": 4,
+    "explanation": "O índice de colunas em JDBC começa em 1. getString(2) lê apelido e cada next() avança uma linha.",
+    "difficulty": "Médio",
+    "code": "Statement st = c.createStatement();\nResultSet rs = st.executeQuery(\"SELECT * FROM personagens ORDER BY id\");\nwhile (rs.next()) {\n    System.out.print(rs.getString(2) + \";\");\n}"
+  },
+  {
+    "id": "pp4-1-q5",
+    "source": "simulado 4 prova, Q5",
+    "topic": "Referências",
+    "tags": [
+      "Referências",
+      "Strings"
+    ],
+    "prompt": "Qual é a saída ao comparar as referências abaixo com ==?",
+    "options": [
+      "falsefalsetrue",
+      "falsefalsefalse",
+      "truefalsefalse",
+      "truetruetrue",
+      "truefalsetrue"
+    ],
+    "answer": 0,
+    "explanation": "new String cria outro objeto. Os dois literais iguais referenciam a mesma String do pool. O operador == compara identidade, não conteúdo.",
+    "difficulty": "Médio",
+    "code": "String s1 = new String(\"Java\");\nString s2 = \"Java\";\nString s3 = \"Java\";\nSystem.out.print(s1 == s2);\nSystem.out.print(s1 == s3);\nSystem.out.print(s2 == s3);"
+  },
+  {
+    "id": "pp4-1-q6",
+    "source": "simulado 4 prova, Q6 · Prova POO 2026/2, Q3 · Sim_poo, Q10 · POO_sim4, Q6",
+    "topic": "Operadores",
+    "tags": [
+      "Operadores",
+      "Tipos de dados"
+    ],
+    "prompt": "Qual é a diferença entre os operadores unários ! e ~ em Java?",
+    "options": [
+      "~ opera apenas sobre booleanos.",
+      "~ precisa de dois operandos.",
+      "! opera apenas sobre inteiros.",
+      "~ aplica o complemento bit a bit de um inteiro.",
+      "! aplica o complemento bit a bit de um inteiro."
+    ],
+    "answer": 3,
+    "explanation": "! nega um booleano; ~ inverte os bits de um valor integral. Os dois operadores são unários.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-1-q7",
+    "source": "simulado 4 prova, Q7",
+    "topic": "Sobrecarga de métodos",
+    "tags": [
+      "Sobrecarga de métodos",
+      "Fundamentos"
+    ],
+    "prompt": "Qual afirmação sobre orientação a objetos está correta?",
+    "options": [
+      "Uma classe só pode ter um construtor.",
+      "Método é um campo de dados da classe.",
+      "A marca de um produto precisa ser uma classe, nunca um atributo.",
+      "Uma classe pode ter métodos com o mesmo nome e listas de parâmetros diferentes.",
+      "Herança múltipla significa que a superclasse herda de várias subclasses."
+    ],
+    "answer": 3,
+    "explanation": "A sobrecarga permite repetir o nome do método com lista de tipos de parâmetros diferente.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-1-q8",
+    "source": "simulado 4 prova, Q8",
+    "topic": "Interface gráfica",
+    "tags": [
+      "Interface gráfica",
+      "Swing",
+      "Layouts"
+    ],
+    "prompt": "Uma calculadora Swing precisa de 16 botões do mesmo tamanho, em quatro linhas e quatro colunas, que se ajustem ao redimensionar a janela. Qual opção é adequada?",
+    "options": [
+      "Posicionamento absoluto com setLayout(null) e setBounds",
+      "Não é possível: o contêiner aceita no máximo cinco componentes",
+      "BorderLayout",
+      "GridLayout(4, 4)",
+      "FlowLayout"
+    ],
+    "answer": 3,
+    "explanation": "GridLayout(4, 4) divide o espaço em 16 células de tamanho igual. Com setBounds em layout nulo, as posições e tamanhos não se reajustam automaticamente.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-1-q9",
+    "source": "simulado 4 prova, Q9",
+    "topic": "Membros estáticos",
+    "tags": [
+      "Membros estáticos",
+      "Atributos"
+    ],
+    "prompt": "Sobre atributos em Java:\nI. Cada objeto possui seus próprios atributos de instância.\nII. Um atributo estático pertence à classe e é compartilhado pelas instâncias.\nIII. Alterar um atributo de instância muda o mesmo atributo nos outros objetos.\nQuais estão corretas?",
+    "options": [
+      "II e III",
+      "Todas",
+      "I e II",
+      "I e III",
+      "Apenas I"
+    ],
+    "answer": 2,
+    "explanation": "O membro estático pertence à classe. Campos de instância são mantidos separadamente por objeto.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-1-q10",
+    "source": "simulado 4 prova, Q10",
+    "topic": "Classes abstratas",
+    "tags": [
+      "Classes abstratas",
+      "Sobrecarga de métodos",
+      "Sobrescrita de métodos"
+    ],
+    "prompt": "Considere as classes Java abaixo, cada uma em seu arquivo. O que acontece ao compilar?",
+    "options": [
+      "Nem A nem B compila.",
+      "A compila; B não compila.",
+      "Compila e imprime 0.",
+      "Compila e imprime 42.",
+      "Compila e imprime 1."
+    ],
+    "answer": 1,
+    "explanation": "B concreta precisa implementar print() sem parâmetros. Declarar print(int) é sobrecarga e não implementa print().",
+    "difficulty": "Médio",
+    "code": "public abstract class A {\nprotected int i = 1;\npublic abstract void print();\n}\npublic class B extends A {\npublic void print(int i) {\nSystem.out.println(i);\n}\npublic static void main(String[] args) {\nB b = new B();\nb.print(42);\n}\n}"
+  },
+  {
+    "id": "pp4-2-q1",
+    "source": "Prova POO 2026/2, Q1",
+    "topic": "Polimorfismo",
+    "tags": [
+      "Polimorfismo",
+      "Sobrecarga de métodos"
+    ],
+    "prompt": "A sobrecarga de métodos pode ser classificada como um tipo de qual conceito?",
+    "options": [
+      "Polimorfismo",
+      "Agregação",
+      "Encapsulamento",
+      "Abstração",
+      "Herança"
+    ],
+    "answer": 0,
+    "explanation": "Sobrecarga é polimorfismo ad hoc: o compilador escolhe uma assinatura compatível com os argumentos.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-2-q2",
+    "source": "Prova POO 2026/2, Q2 · 4 simulado de POO, Q3",
+    "topic": "Herança",
+    "tags": [
+      "Herança"
+    ],
+    "prompt": "Ao ampliar o sistema de uma pizzaria, a equipe cria classes que estendem classes validadas do sistema anterior e acrescentam funcionalidades. Qual conceito descreve essa relação?",
+    "options": [
+      "Abstração",
+      "Sobrescrita",
+      "Sobrecarga",
+      "Mensagem",
+      "Herança"
+    ],
+    "answer": 4,
+    "explanation": "Herança permite estender uma classe e aproveitar ou especializar o comportamento que ela oferece.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-2-q4",
+    "source": "Prova POO 2026/2, Q4",
+    "topic": "Polimorfismo",
+    "tags": [
+      "Polimorfismo",
+      "Classes abstratas",
+      "Sobrescrita de métodos"
+    ],
+    "prompt": "O programa usa um vetor de referências Forma. Qual é a saída?",
+    "options": [
+      "Erro de compilação",
+      "9.0",
+      "29.0",
+      "Exceção em tempo de execução",
+      "20.0"
+    ],
+    "answer": 2,
+    "explanation": "Cada chamada usa a implementação do objeto concreto: retângulo 4 × 5 = 20; triângulo 6 × 3 ÷ 2 = 9. Como a soma é double, a saída é 29.0.",
+    "difficulty": "Médio",
+    "code": "abstract class Forma {\nabstract double calcularArea();\n}\nclass Retangulo extends Forma {\ndouble largura = 4, altura = 5;\ndouble calcularArea() {\nreturn largura * altura;\n}\n}\nclass Triangulo extends Forma {\ndouble base = 6, altura = 3;\ndouble calcularArea() {\nreturn (base * altura) / 2;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nForma[] formas = { new Retangulo(), new Triangulo() };\ndouble soma = 0;\nfor (Forma f : formas) {\nsoma += f.calcularArea();\n}\nSystem.out.println(soma);\n}\n}"
+  },
+  {
+    "id": "pp4-2-q5",
+    "source": "Prova POO 2026/2, Q5",
+    "topic": "Classes abstratas",
+    "tags": [
+      "Classes abstratas"
+    ],
+    "prompt": "Considere as classes Java abaixo, cada uma em seu arquivo. O que acontece ao compilar?",
+    "options": [
+      "Nem A nem B compila.",
+      "A compila; B não compila.",
+      "Compila e imprime 0.",
+      "Compila e imprime 42.",
+      "Compila e imprime 1."
+    ],
+    "answer": 1,
+    "explanation": "B está declarada abstract e por isso pode deixar print() sem implementação; o erro é tentar instanciar B com new B().",
+    "difficulty": "Médio",
+    "code": "public abstract class A {\nprotected int i = 1;\npublic abstract void print();\n}\npublic abstract class B extends A {\npublic void print(int i) {\nSystem.out.println(i);\n}\npublic static void main(String[] args) {\nB b = new B();\nb.print(42);\n}\n}"
+  },
+  {
+    "id": "pp4-2-q6",
+    "source": "Prova POO 2026/2, Q6",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções",
+      "Construtores"
+    ],
+    "prompt": "FalhaDeEnergiaException estende Exception. Seu construtor deve receber mensagem de modo que getMessage() a devolva. Qual deve ser o corpo do construtor?",
+    "options": [
+      "super();",
+      "Exception(mensagem);",
+      "mensagem = getMessage();",
+      "super(mensagem);",
+      "this(mensagem);"
+    ],
+    "answer": 3,
+    "explanation": "super(mensagem) passa o texto ao construtor da classe Exception. this(mensagem) chamaria o próprio construtor recursivamente.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-2-q7",
+    "source": "Prova POO 2026/2, Q7",
+    "topic": "Classes abstratas",
+    "tags": [
+      "Classes abstratas",
+      "Herança",
+      "Sobrescrita de métodos"
+    ],
+    "prompt": "No diagrama, Mecanico e Eletricista herdam de Funcionario, que declara calcularSalario() como abstrato. O que é necessário para Mecanico ser uma classe concreta instanciável?",
+    "options": [
+      "Mecanico e Eletricista precisam implementar calcularSalario().",
+      "Funcionario precisa de um salário público.",
+      "Funcionario precisa de um salário protegido.",
+      "Funcionario precisa declarar outros métodos concretos.",
+      "Mecanico precisa implementar calcularSalario()."
+    ],
+    "answer": 4,
+    "explanation": "A subclasse concreta precisa implementar o método abstrato que herdou. A implementação da classe irmã não resolve essa obrigação.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-2-q8",
+    "source": "Prova POO 2026/2, Q8",
+    "topic": "Classes e objetos",
+    "tags": [
+      "Classes e objetos",
+      "Atributos e métodos"
+    ],
+    "prompt": "Considerando apenas atributos e operações de instância:\nI. Os valores concretos dos atributos são definidos pela classe, não pelo objeto.\nII. A implementação dos métodos é definida individualmente em cada objeto, não na classe.\nIII. Invoca-se uma operação de instância sobre um objeto.\nQuais estão corretas?",
+    "options": [
+      "I e II",
+      "Apenas III",
+      "II e III",
+      "I e III",
+      "Todas"
+    ],
+    "answer": 1,
+    "explanation": "A classe define os atributos e o comportamento; cada instância tem seus próprios valores e recebe chamadas de métodos de instância.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-2-q9",
+    "source": "Prova POO 2026/2, Q9",
+    "topic": "Fundamentos",
+    "tags": [
+      "Fundamentos",
+      "Encapsulamento",
+      "Polimorfismo",
+      "Herança",
+      "Classes abstratas"
+    ],
+    "prompt": "Analise:\nI. Encapsulamento oculta detalhes internos.\nII. Polimorfismo permite comportamentos diferentes para a mesma operação.\nIII. Herança estabelece relação hierárquica entre classes.\nIV. Sobrescrita redefine um método herdado com a mesma assinatura.\nV. Todo método de uma classe abstrata deve ser abstrato.\nQual conclusão é correta?",
+    "options": [
+      "Apenas I, II e III são falsas.",
+      "Apenas V é falsa.",
+      "Todas são falsas.",
+      "Apenas IV é verdadeira.",
+      "Apenas I é falsa."
+    ],
+    "answer": 1,
+    "explanation": "I a IV descrevem os conceitos corretamente. Uma classe abstrata pode ter métodos com implementação, portanto V é falsa.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-2-q10",
+    "source": "Prova POO 2026/2, Q10",
+    "topic": "Tipos de dados",
+    "tags": [
+      "Tipos de dados",
+      "Inicialização"
+    ],
+    "prompt": "O que é impresso ao criar Test e chamar println() sem iniciar os campos manualmente?",
+    "options": [
+      "00",
+      "Erro ao imprimir j.",
+      "Erro na declaração do método println.",
+      "0null",
+      "Erro ao imprimir i."
+    ],
+    "answer": 3,
+    "explanation": "Como são campos de instância, int começa com 0 e a referência Integer começa com null. O println() criado pelo exercício chama print duas vezes.",
+    "difficulty": "Médio",
+    "code": "class Test {\nint i;\nInteger j;\nvoid println() {\nSystem.out.print(i);\nSystem.out.print(j);\n}\npublic static void main(String args[]) {\nTest t = new Test();\nt.println();\n}\n}"
+  },
+  {
+    "id": "pp4-3-q1",
+    "source": "ColabWeb, Q1",
+    "topic": "Interfaces",
+    "tags": [
+      "Interfaces",
+      "Constantes"
+    ],
+    "prompt": "Qual é a saída do código?",
+    "options": [
+      "Erro de compilação: MAX é final.",
+      "40",
+      "1020",
+      "30",
+      "20"
+    ],
+    "answer": 3,
+    "explanation": "MAX tem valor 10 e limite() devolve 20; a soma é 30. Ler uma constante final é permitido.",
+    "difficulty": "Médio",
+    "code": "interface Config {\nint MAX = 10;\n}\nclass Servidor implements Config {\nint limite() {\nreturn MAX * 2;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nServidor s = new Servidor();\nSystem.out.println(Config.MAX + s.limite());\n}\n}"
+  },
+  {
+    "id": "pp4-3-q2",
+    "source": "ColabWeb, Q2",
+    "topic": "Fundamentos",
+    "tags": [
+      "Fundamentos",
+      "Encapsulamento",
+      "Polimorfismo",
+      "Herança",
+      "Classes abstratas"
+    ],
+    "prompt": "Analise:\nI. Encapsulamento é a capacidade de uma operação agir de modos diversos.\nII. Polimorfismo é o compartilhamento hierárquico por herança.\nIII. Herança é ocultar os detalhes internos de um objeto.\nIV. Sobrescrita redefine um método herdado com a mesma assinatura.\nV. Numa classe abstrata todo método precisa ser abstrato.\nQuais afirmações estão corretas?",
+    "options": [
+      "Apenas I e II",
+      "Todas",
+      "Apenas I, II e III",
+      "Apenas IV e V",
+      "Apenas IV"
+    ],
+    "answer": 4,
+    "explanation": "I descreve polimorfismo, II descreve herança e III descreve encapsulamento. V também é falsa: classes abstratas admitem métodos concretos.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-3-q3",
+    "source": "ColabWeb, Q3",
+    "topic": "Interfaces",
+    "tags": [
+      "Interfaces",
+      "Classes abstratas",
+      "Métodos default"
+    ],
+    "prompt": "Compare interfaces e classes abstratas em Java:\nI. Classes abstratas podem ter construtores; interfaces não.\nII. Interfaces podem declarar campos de instância.\nIII. Métodos default permitem adicionar comportamento com uma implementação fornecida pela interface.\nIV. Uma referência tipada pela interface pode apontar para um objeto que a implementa.\nQuais estão corretas?",
+    "options": [
+      "I, III e IV",
+      "III e IV",
+      "I, II e III",
+      "II e IV",
+      "I e III"
+    ],
+    "answer": 0,
+    "explanation": "Campos de interface são implicitamente public static final, não campos de instância. Uma referência pode usar a interface como tipo, e default fornece uma implementação.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-3-q4",
+    "source": "ColabWeb, Q4",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções"
+    ],
+    "prompt": "Qual declaração cria uma exceção personalizada verificada em Java?",
+    "options": [
+      "class AcessoNegadoException implements Exception {}",
+      "class AcessoNegadoException {}",
+      "class AcessoNegadoException extends Exception {}",
+      "class AcessoNegadoException extends RuntimeException {}",
+      "class AcessoNegadoException extends Object {}"
+    ],
+    "answer": 2,
+    "explanation": "Estender Exception diretamente gera uma checked exception. Ao lançá-la, deve-se tratar a exceção ou declará-la em throws.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-3-q5",
+    "source": "ColabWeb, Q5 · Sim_poo, Q1 · 4 simulado de POO, Q10",
+    "topic": "Interfaces",
+    "tags": [
+      "Interfaces",
+      "Coleções e genéricos",
+      "Polimorfismo"
+    ],
+    "prompt": "Qual é o resultado ao percorrer a lista de Pagavel?",
+    "options": [
+      "Erro de compilação: interfaces não podem ser tipos genéricos.",
+      "150.0",
+      "250.0",
+      "200.0",
+      "200"
+    ],
+    "answer": 2,
+    "explanation": "A lista aceita os dois tipos concretos. Dois boletos e um Pix somam 100 + 100 + 50 = 250.0.",
+    "difficulty": "Médio",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\ninterface Pagavel {\ndouble valor();\n}\nclass Boleto implements Pagavel {\npublic double valor() {\nreturn 100;\n}\n}\nclass Pix implements Pagavel {\npublic double valor() {\nreturn 50;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nList<Pagavel> lista = new ArrayList<>();\nlista.add(new Boleto());\nlista.add(new Boleto());\nlista.add(new Pix());\ndouble total = 0;\nfor (Pagavel p : lista) total += p.valor();\nSystem.out.println(total);\n}\n}"
+  },
+  {
+    "id": "pp4-3-q6",
+    "source": "ColabWeb, Q6",
+    "topic": "Interface gráfica",
+    "tags": [
+      "Interface gráfica",
+      "Swing",
+      "Layouts"
+    ],
+    "prompt": "Uma janela Swing precisa de um título em cima, barra de status embaixo e conteúdo ocupando o centro. A distribuição deve se adaptar ao redimensionamento. Qual opção é adequada?",
+    "options": [
+      "Não é possível colocar três componentes.",
+      "setLayout(null) com setBounds fixos.",
+      "GridLayout com células iguais.",
+      "BorderLayout com NORTH, SOUTH e CENTER.",
+      "FlowLayout."
+    ],
+    "answer": 3,
+    "explanation": "BorderLayout distribui componentes em regiões. O centro ocupa o espaço restante e as regiões se reajustam com a janela.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-3-q7",
+    "source": "ColabWeb, Q7",
+    "topic": "Herança",
+    "tags": [
+      "Herança",
+      "Acoplamento",
+      "Diagramas"
+    ],
+    "prompt": "Na primeira hierarquia, Triangle, Square e Circle herdam de Canvas. Na segunda, Canvas e essas três classes herdam da classe abstrata Figure. O que muda na segunda hierarquia?",
+    "options": [
+      "As três classes deixam de depender de qualquer superclasse.",
+      "Uma mudança interna em Canvas não se propaga às três por herança, pois elas não herdam mais de Canvas.",
+      "Figure passa a depender de Triangle, Square e Circle.",
+      "Canvas deixa de herdar de uma classe.",
+      "As três classes passam a ser subclasses diretas de Canvas."
+    ],
+    "answer": 1,
+    "explanation": "Na segunda hierarquia, Canvas e as figuras são classes irmãs. Elas compartilham Figure, mas as figuras não herdam detalhes específicos de Canvas.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-3-q8",
+    "source": "ColabWeb, Q8",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções"
+    ],
+    "prompt": "Analise:\nI. RuntimeException e subclasses não exigem catch ou throws.\nII. Uma subclasse direta de Exception é não verificada.\nIII. Error representa falhas graves que a aplicação normalmente não trata.\nIV. NullPointerException é verificada.\nQuais estão corretas?",
+    "options": [
+      "Todas",
+      "I, III e IV",
+      "I, II e IV",
+      "II e III",
+      "I e III"
+    ],
+    "answer": 4,
+    "explanation": "RuntimeException é unchecked, inclusive NullPointerException. Já uma subclasse direta de Exception é checked. Error normalmente representa uma falha grave.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-3-q9",
+    "source": "ColabWeb, Q9",
+    "topic": "Herança",
+    "tags": [
+      "Herança",
+      "Generalização e especialização"
+    ],
+    "prompt": "Avalie:\nI. Uma generalização reúne características comuns em um conceito mais amplo.\nII. Uma especialização pode adicionar atributos e métodos próprios.\nIII. Se Carro estende Veiculo, Carro é uma especialização.\nIV. Uma classe pode ser especialização da classe-pai e generalização de suas subclasses.\nQuais estão corretas?",
+    "options": [
+      "II e III",
+      "I, III e IV",
+      "Todas",
+      "I e III",
+      "I, II e IV"
+    ],
+    "answer": 2,
+    "explanation": "As quatro estão corretas. Generalização e especialização dependem da posição considerada na hierarquia.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-3-q10",
+    "source": "ColabWeb, Q10",
+    "topic": "Coesão e acoplamento",
+    "tags": [
+      "Coesão e acoplamento"
+    ],
+    "prompt": "Qual afirmação sobre uma classe coesa está correta?",
+    "options": [
+      "Todos os atributos precisam ser estáticos.",
+      "Coesão mede quantos objetos são instanciados.",
+      "Forte acoplamento facilita a manutenção.",
+      "Uma classe coesa deve maximizar dependências.",
+      "Seus atributos e métodos contribuem para uma responsabilidade bem definida."
+    ],
+    "answer": 4,
+    "explanation": "Alta coesão significa que os membros trabalham para um objetivo comum. Não depende de static, da quantidade de objetos nem de criar dependências adicionais.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-4-q2",
+    "source": "Sim_poo, Q2",
+    "topic": "Classes abstratas",
+    "tags": [
+      "Classes abstratas",
+      "Polimorfismo"
+    ],
+    "prompt": "Qual é a saída do programa Java abaixo?",
+    "options": [
+      "[]",
+      "[Atenção]",
+      "[Mensagem]",
+      "Atenção",
+      "Erro: um método concreto não pode chamar método abstrato."
+    ],
+    "answer": 1,
+    "explanation": "texto() pode chamar o método abstrato conteudo(). Em tempo de execução, o objeto é Aviso e fornece o conteúdo dos colchetes.",
+    "difficulty": "Médio",
+    "code": "abstract class Mensagem {\n public String texto() {\n return \"[\" + conteudo() + \"]\";\n }\n public abstract String conteudo();\n}\nclass Aviso extends Mensagem {\n @Override\n public String conteudo() {\n return \"Atenção\";\n }\n}\npublic class Main {\n public static void main(String[] args) {\n Mensagem m = new Aviso();\n System.out.println(m.texto());\n }\n}"
+  },
+  {
+    "id": "pp4-4-q3",
+    "source": "Sim_poo, Q3",
+    "topic": "Banco de dados",
+    "tags": [
+      "Banco de dados",
+      "JDBC"
+    ],
+    "prompt": "Quais interfaces de java.sql correspondem aos tipos dos objetos a, b e c no trecho? Considere a conexão válida.",
+    "options": [
+      "Connection, SessionStatement e Result",
+      "ConnectionStatement, PreparedStatement e RecordSet",
+      "DriverManager, PreparedStatement e RecordSet",
+      "Connection, Statement e ResultSet",
+      "DaoConnection, Statement e ResultSet"
+    ],
+    "answer": 3,
+    "explanation": "getConnection fornece Connection; createStatement retorna Statement; executeQuery retorna ResultSet. A questão testa os tipos, não o driver antigo do enunciado.",
+    "difficulty": "Médio",
+    "code": "a = DriverManager.getConnection(url, usuario, senha);\nb = a.createStatement();\nc = b.executeQuery(\"SELECT * FROM cliente\");"
+  },
+  {
+    "id": "pp4-4-q4",
+    "source": "Sim_poo, Q4",
+    "topic": "Fundamentos",
+    "tags": [
+      "Fundamentos",
+      "Herança",
+      "Polimorfismo"
+    ],
+    "prompt": "Qual grupo reúne conceitos centrais de orientação a objetos?",
+    "options": [
+      "Classes, objetos, regras e funções.",
+      "Classes, objetos, herança e polimorfismo por inclusão.",
+      "Casamento de padrões, herança, classes e objetos.",
+      "Polimorfismo por inclusão, transparência referencial e herança.",
+      "Sobrecarga, inferência lógica, backtracking e herança."
+    ],
+    "answer": 1,
+    "explanation": "As classes definem tipos, objetos são instâncias, a herança relaciona tipos e o polimorfismo por inclusão permite usar instâncias de subtipos por um tipo mais geral.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-4-q6",
+    "source": "Sim_poo, Q6",
+    "topic": "Membros estáticos",
+    "tags": [
+      "Membros estáticos"
+    ],
+    "prompt": "Qual afirmação sobre métodos static em Java está correta?",
+    "options": [
+      "Exigem criar um objeto da classe.",
+      "Cada instância recebe uma cópia do método.",
+      "Podem ser chamados pelo nome da classe, sem criar instância.",
+      "Acessam diretamente qualquer campo de instância.",
+      "Não podem receber parâmetros."
+    ],
+    "answer": 2,
+    "explanation": "Um método static pertence à classe. Para acessar um campo de instância, precisa de uma referência a um objeto.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-4-q7",
+    "source": "Sim_poo, Q7",
+    "topic": "Passagem de parâmetros",
+    "tags": [
+      "Passagem de parâmetros",
+      "Referências"
+    ],
+    "prompt": "Qual saída o programa produz após ajustar(lamp, ajuste)?",
+    "options": [
+      "20 10",
+      "30 10",
+      "20 15",
+      "30 15",
+      "15 10"
+    ],
+    "answer": 0,
+    "explanation": "Java passa argumentos por valor. A referência local l passa a apontar para outro objeto, sem afetar lamp; valor também é uma cópia de ajuste.",
+    "difficulty": "Médio",
+    "code": "class Lampada {\n int potencia;\n Lampada(int potencia) {\n this.potencia = potencia;\n }\n static void ajustar(Lampada l, int valor) {\n l = new Lampada(valor + 5);\n valor = l.potencia;\n l.potencia += valor;\n }\n public static void main(String[] args) {\n Lampada lamp = new Lampada(20);\n int ajuste = 10;\n ajustar(lamp, ajuste);\n System.out.println(lamp.potencia + \" \" + ajuste);\n }\n}"
+  },
+  {
+    "id": "pp4-4-q8",
+    "source": "Sim_poo, Q8",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções",
+      "Conversões de tipo"
+    ],
+    "prompt": "O que acontece ao executar o código?",
+    "options": [
+      "NullPointerException",
+      "ArrayIndexOutOfBoundsException",
+      "ClassCastException",
+      "NumberFormatException",
+      "Imprime 4."
+    ],
+    "answer": 2,
+    "explanation": "itens[1] guarda um Integer. O cast para String compila a partir de Object, mas falha em tempo de execução.",
+    "difficulty": "Médio",
+    "code": "public class Inventario {\n public static void main(String[] args) {\n Object[] itens = new Object[3];\n itens[0] = \"gato\";\n itens[1] = Integer.valueOf(7);\n String s = (String) itens[1];\n System.out.println(s.length());\n }\n}"
+  },
+  {
+    "id": "pp4-4-q9",
+    "source": "Sim_poo, Q9",
+    "topic": "Encapsulamento",
+    "tags": [
+      "Encapsulamento"
+    ],
+    "prompt": "A classe Pedido retorna uma lista em obterProdutos(). Quem usa o método conhece o contrato, mas não sabe como a lista foi montada. Qual conceito está em destaque?",
+    "options": [
+      "Polimorfismo",
+      "Dependência",
+      "Encapsulamento",
+      "Herança múltipla",
+      "Estereotipagem"
+    ],
+    "answer": 2,
+    "explanation": "A implementação fica escondida, enquanto o método expõe a operação de que o chamador precisa.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-5-q1",
+    "source": "4 simulado de POO, Q1",
+    "topic": "Tipos de dados",
+    "tags": [
+      "Tipos de dados",
+      "Boxing e unboxing"
+    ],
+    "prompt": "O que acontece quando o código Java abaixo é executado?",
+    "options": [
+      "Compila e imprime 22.",
+      "Erro ao declarar println().",
+      "Erro em t.j = 2.",
+      "Erro em t.i = t.j.",
+      "Compila e imprime 02."
+    ],
+    "answer": 0,
+    "explanation": "A atribuição a Integer faz boxing; ao copiar para int, ocorre unboxing. Ambos os campos ficam com valor 2.",
+    "difficulty": "Médio",
+    "code": "class Test {\nint i;\nInteger j;\nvoid println() {\nSystem.out.print(i);\nSystem.out.print(j);\n}\npublic static void main(String args[]) {\nTest t = new Test();\nt.j = 2;\nt.i = t.j;\nt.println();\n}\n}"
+  },
+  {
+    "id": "pp4-5-q2",
+    "source": "4 simulado de POO, Q2",
+    "topic": "Classes abstratas",
+    "tags": [
+      "Classes abstratas",
+      "Polimorfismo"
+    ],
+    "prompt": "Em uma folha de pagamento, horistas e mensalistas calculam o salário de formas diferentes. Não deve existir um Funcionario genérico instanciável. Como modelar Funcionario?",
+    "options": [
+      "Como classe final, bloqueando subclasses.",
+      "Como classe abstrata com calcularSalario() abstrato.",
+      "Como classe concreta, com um valor fixo para todos.",
+      "Só com métodos estáticos, sem instâncias dos subtipos.",
+      "Como classe concreta com um método privado que as subclasses sobrescrevam."
+    ],
+    "answer": 1,
+    "explanation": "A classe abstrata concentra o que é comum e não pode ser instanciada diretamente. As subclasses concretas implementam a regra de salário.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-5-q4",
+    "source": "4 simulado de POO, Q4",
+    "topic": "Interfaces",
+    "tags": [
+      "Interfaces",
+      "Constantes"
+    ],
+    "prompt": "O que acontece ao executar Sistema?",
+    "options": [
+      "Compila e falha em execução.",
+      "Imprime 20.",
+      "Não compila porque interfaces não podem declarar campos.",
+      "Imprime 10.",
+      "Imprime 0."
+    ],
+    "answer": 3,
+    "explanation": "LIMITE é uma constante implicitamente public static final da interface e pode ser lida na classe que a implementa.",
+    "difficulty": "Médio",
+    "code": "interface Config {\nint LIMITE = 10;\n}\nclass Sistema implements Config {\npublic static void main(String[] args) {\nSystem.out.print(LIMITE);\n}\n}"
+  },
+  {
+    "id": "pp4-5-q5",
+    "source": "4 simulado de POO, Q5",
+    "topic": "Herança",
+    "tags": [
+      "Herança",
+      "Herança múltipla"
+    ],
+    "prompt": "O que caracteriza herança múltipla de classes em linguagens que a permitem?",
+    "options": [
+      "Uma classe é instância de vários objetos.",
+      "Uma classe abstrata é instanciada.",
+      "Cada classe tem no máximo uma classe-pai.",
+      "Uma subclasse herda diretamente de duas ou mais classes.",
+      "Um método tem várias assinaturas."
+    ],
+    "answer": 3,
+    "explanation": "Herança múltipla de classes significa ter mais de uma classe-pai direta. Java não permite isso para classes, mas permite implementar várias interfaces.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-5-q6",
+    "source": "4 simulado de POO, Q6 · POO_sim4, Q9",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções",
+      "Herança"
+    ],
+    "prompt": "O programa chama validar(200). O que será impresso?",
+    "options": [
+      "B99",
+      "Valido",
+      "A-4",
+      "B-4",
+      "A99"
+    ],
+    "answer": 0,
+    "explanation": "A idade acima de 150 lança ErroValidacao com código 99, não ErroIdade. O segundo catch imprime B99.",
+    "difficulty": "Médio",
+    "code": "class ErroValidacao extends Exception {\nprivate int codigo;\npublic ErroValidacao(String msg, int codigo) {\nsuper(msg);\nthis.codigo = codigo;\n}\npublic int getCodigo() {\nreturn codigo;\n}\n}\nclass ErroIdade extends ErroValidacao {\npublic ErroIdade(int idade) {\nsuper(\"Idade invalida\", idade);\n}\n}\npublic class Cadastro {\nstatic void validar(int idade) throws ErroValidacao {\nif (idade < 0) {\nthrow new ErroIdade(idade);\n}\nif (idade > 150) {\nthrow new ErroValidacao(\"Fora do limite\", 99);\n}\n}\npublic static void main(String[] args) {\ntry {\nvalidar(200);\nSystem.out.print(\"Valido\");\n} catch (ErroIdade e) {\nSystem.out.print(\"A\" + e.getCodigo());\n} catch (ErroValidacao e) {\nSystem.out.print(\"B\" + e.getCodigo());\n}\n}\n}"
+  },
+  {
+    "id": "pp4-5-q7",
+    "source": "4 simulado de POO, Q7 · POO_sim4, Q1",
+    "topic": "Agregação e composição",
+    "tags": [
+      "Agregação e composição",
+      "Interfaces",
+      "Herança"
+    ],
+    "prompt": "Qual afirmação está incorreta em Java moderno e na modelagem OO usual?",
+    "options": [
+      "Uma instância de uma subclasse também é uma instância de sua superclasse.",
+      "Subtipos podem responder ao mesmo método com implementações diferentes.",
+      "A agregação implica necessariamente que o todo e todas as outras partes sejam destruídos se uma parte desaparecer.",
+      "Uma interface pode ter métodos com implementação, como métodos default.",
+      "Um método de instância acessível da superclasse pode ser sobrescrito."
+    ],
+    "answer": 2,
+    "explanation": "Agregação é uma relação todo–parte sem essa obrigação de ciclo de vida. A questão original foi ajustada porque a alternativa que negava qualquer implementação nas interfaces também era falsa no Java moderno.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-5-q8",
+    "source": "4 simulado de POO, Q8",
+    "topic": "Sobrecarga de métodos",
+    "tags": [
+      "Sobrecarga de métodos"
+    ],
+    "prompt": "Analise a sobrecarga em Java:\nI. Dois métodos podem ter mesmo nome com tipos ou quantidades diferentes de parâmetros.\nII. Os parâmetros permitem diferenciar as assinaturas.\nIII. Métodos sobrecarregados precisam de nomes diferentes.\nQuais estão corretas?",
+    "options": [
+      "II e III",
+      "I e II",
+      "Apenas III",
+      "I e III",
+      "Todas"
+    ],
+    "answer": 1,
+    "explanation": "A sobrecarga usa o mesmo nome com assinaturas diferentes. Alterar só o retorno não cria uma assinatura distinta.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-5-q9",
+    "source": "4 simulado de POO, Q9",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções",
+      "Conversões de tipo"
+    ],
+    "prompt": "Qual é a saída do programa? Observe a operação feita no catch.",
+    "options": [
+      "10",
+      "12",
+      "8",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "4 e 6 entram na soma. x e 2.5 não são inteiros válidos e cada um subtrai 1: 4 − 1 + 6 − 1 = 8.",
+    "difficulty": "Médio",
+    "code": "public class Soma {\npublic static void main(String[] args) {\nString[] valores = {\"4\", \"x\", \"6\", \"2.5\"};\nint soma = 0;\nfor (int i = 0; i < valores.length; i++) {\ntry {\nsoma += Integer.parseInt(valores[i]);\n} catch (NumberFormatException e) {\nsoma -= 1;\n}\n}\nSystem.out.print(soma);\n}\n}"
+  },
+  {
+    "id": "pp4-6-q2",
+    "source": "POO_sim4, Q2",
+    "topic": "Exceções",
+    "tags": [
+      "Exceções",
+      "Conversões de tipo"
+    ],
+    "prompt": "Qual é a saída do programa? Observe a operação feita no catch.",
+    "options": [
+      "5",
+      "10",
+      "8",
+      "4",
+      "12"
+    ],
+    "answer": 4,
+    "explanation": "4 e 6 entram na soma. x e 2.5 lançam NumberFormatException e, nesta variante, cada exceção soma 1: 4 + 1 + 6 + 1 = 12.",
+    "difficulty": "Médio",
+    "code": "public class Soma {\npublic static void main(String[] args) {\nString[] valores = {\"4\", \"x\", \"6\", \"2.5\"};\nint soma = 0;\nfor (int i = 0; i < valores.length; i++) {\ntry {\nsoma += Integer.parseInt(valores[i]);\n} catch (NumberFormatException e) {\nsoma += 1;\n}\n}\nSystem.out.print(soma);\n}\n}"
+  },
+  {
+    "id": "pp4-6-q3",
+    "source": "POO_sim4, Q3",
+    "topic": "Sobrecarga de métodos",
+    "tags": [
+      "Sobrecarga de métodos"
+    ],
+    "prompt": "Analise:\nI. Mesmo nome e exatamente os mesmos parâmetros formam uma sobrecarga válida.\nII. Métodos sobrecarregados têm o mesmo nome.\nIII. Podem ter quantidades diferentes de parâmetros.\nQuais estão corretas?",
+    "options": [
+      "I e III",
+      "II e III",
+      "Apenas II",
+      "Todas",
+      "Apenas I"
+    ],
+    "answer": 1,
+    "explanation": "Mesmo nome e mesma lista de tipos já definem a mesma assinatura. Mudar a quantidade, a ordem ou os tipos dos parâmetros pode criar outra assinatura.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-6-q4",
+    "source": "POO_sim4, Q4",
+    "topic": "Fundamentos",
+    "tags": [
+      "Fundamentos",
+      "Polimorfismo",
+      "Herança"
+    ],
+    "prompt": "Qual afirmação sobre orientação a objetos está incorreta?",
+    "options": [
+      "Um construtor pode inicializar atributos de um objeto recém-criado.",
+      "Polimorfismo exige que subclasses ofereçam necessariamente o mesmo comportamento para um método de mesma assinatura.",
+      "Um objeto pode existir sem tratar eventos.",
+      "Uma classe descreve comportamento com métodos e estado com atributos.",
+      "Generalização e especialização se relacionam à herança."
+    ],
+    "answer": 1,
+    "explanation": "Polimorfismo permite comportamentos diferentes sob uma operação comum; ele não exige que as implementações se comportem do mesmo modo.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-6-q5",
+    "source": "POO_sim4, Q5",
+    "topic": "Construtores",
+    "tags": [
+      "Construtores",
+      "Sobrecarga de métodos"
+    ],
+    "prompt": "Sobre construtores de classes comuns em Java:\nI. Cada classe só pode declarar um.\nII. Se nenhum for declarado, o compilador fornece um construtor padrão.\nIII. Um construtor pode ser chamado como método comum para reiniciar o mesmo objeto.\nIV. Construtores podem ser sobrecarregados.\nV. O construtor tem o nome da classe e não declara retorno.\nQuais são verdadeiras?",
+    "options": [
+      "I, II e V",
+      "Todas",
+      "I, III e V",
+      "II, IV e V",
+      "I e V"
+    ],
+    "answer": 3,
+    "explanation": "II, IV e V são verdadeiras: há construtor padrão quando não se declara nenhum; pode haver sobrecarga; construtor não tem tipo de retorno.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-6-q7",
+    "source": "POO_sim4, Q7",
+    "topic": "Herança",
+    "tags": [
+      "Herança"
+    ],
+    "prompt": "Qual mecanismo permite a uma classe estender outra e aproveitar métodos e atributos acessíveis?",
+    "options": [
+      "Encapsulamento",
+      "Polimorfismo",
+      "Mensagem",
+      "Subclasse",
+      "Herança"
+    ],
+    "answer": 4,
+    "explanation": "A palavra extends cria a relação de herança. Subclasse é o nome da classe derivada, não o nome do mecanismo.",
+    "difficulty": "Médio"
+  },
+  {
+    "id": "pp4-6-q8",
+    "source": "POO_sim4, Q8",
+    "topic": "Interfaces",
+    "tags": [
+      "Interfaces",
+      "Coleções e genéricos",
+      "Polimorfismo"
+    ],
+    "prompt": "Qual é a saída da lista de Pagavel nesta variante?",
+    "options": [
+      "250.0",
+      "150.0",
+      "200.0",
+      "Erro: não se pode usar interface como tipo genérico.",
+      "200"
+    ],
+    "answer": 2,
+    "explanation": "Nesta variante há um boleto e dois Pix: 100 + 50 + 50 = 200. A variável total é double.",
+    "difficulty": "Médio",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\ninterface Pagavel {\ndouble valor();\n}\nclass Boleto implements Pagavel {\npublic double valor() {\nreturn 100;\n}\n}\nclass Pix implements Pagavel {\npublic double valor() {\nreturn 50;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nList<Pagavel> lista = new ArrayList<>();\nlista.add(new Boleto());\nlista.add(new Pix());\nlista.add(new Pix());\ndouble total = 0;\nfor (Pagavel p : lista) total += p.valor();\nSystem.out.println(total);\n}\n}"
+  },
+  {
+    "id": "pp4-6-q10",
+    "source": "POO_sim4, Q10",
+    "topic": "Interfaces",
+    "tags": [
+      "Interfaces",
+      "Tipos de referência"
+    ],
+    "prompt": "O que acontece ao compilar o código e executar Robo?",
+    "options": [
+      "Uma classe não pode implementar Movel.",
+      "Imprime MP.",
+      "Compila e imprime P.",
+      "Compila, mas lança exceção ao chamar parar().",
+      "Compila e imprime M."
+    ],
+    "answer": 2,
+    "explanation": "A referência r tem tipo Robo e o método parar() existe nessa classe. Implementar Movel não impede declarar métodos adicionais.",
+    "difficulty": "Médio",
+    "code": "interface Movel {\nvoid mover();\n}\nclass Robo implements Movel {\npublic void mover() {\nSystem.out.print(\"M\");\n}\npublic void parar() {\nSystem.out.print(\"P\");\n}\npublic static void main(String[] args) {\nRobo r = new Robo();\nr.parar();\n}\n}"
+  }
+]
