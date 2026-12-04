@@ -16,7 +16,19 @@
     ],
     "answer": 2,
     "explanation": "Baixo acoplamento reduz dependências entre classes. Alta coesão concentra atributos e métodos em uma responsabilidade bem definida.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 1,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      },
+      {
+        "file": "Sim_poo.pdf",
+        "question": 5,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q2",
@@ -36,7 +48,14 @@
     ],
     "answer": 2,
     "explanation": "Não se instancia diretamente uma classe abstrata. Ela pode ter construtor, atributos e métodos concretos.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 2,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q3",
@@ -55,7 +74,14 @@
     ],
     "answer": 3,
     "explanation": "Uma subclasse de RuntimeException é unchecked. Estender Exception diretamente criaria uma exceção checked.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 3,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q4",
@@ -76,7 +102,14 @@
     "answer": 4,
     "explanation": "O índice de colunas em JDBC começa em 1. getString(2) lê apelido e cada next() avança uma linha.",
     "difficulty": "Médio",
-    "code": "Statement st = c.createStatement();\nResultSet rs = st.executeQuery(\"SELECT * FROM personagens ORDER BY id\");\nwhile (rs.next()) {\n    System.out.print(rs.getString(2) + \";\");\n}"
+    "code": "Statement st = c.createStatement();\nResultSet rs = st.executeQuery(\"SELECT * FROM personagens ORDER BY id\");\nwhile (rs.next()) {\n    System.out.print(rs.getString(2) + \";\");\n}",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 4,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q5",
@@ -97,7 +130,14 @@
     "answer": 0,
     "explanation": "new String cria outro objeto. Os dois literais iguais referenciam a mesma String do pool. O operador == compara identidade, não conteúdo.",
     "difficulty": "Médio",
-    "code": "String s1 = new String(\"Java\");\nString s2 = \"Java\";\nString s3 = \"Java\";\nSystem.out.print(s1 == s2);\nSystem.out.print(s1 == s3);\nSystem.out.print(s2 == s3);"
+    "code": "String s1 = new String(\"Java\");\nString s2 = \"Java\";\nString s3 = \"Java\";\nSystem.out.print(s1 == s2);\nSystem.out.print(s1 == s3);\nSystem.out.print(s2 == s3);",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 5,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q6",
@@ -117,7 +157,29 @@
     ],
     "answer": 3,
     "explanation": "! nega um booleano; ~ inverte os bits de um valor integral. Os dois operadores são unários.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 6,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      },
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 3,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      },
+      {
+        "file": "Sim_poo.pdf",
+        "question": 10,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      },
+      {
+        "file": "POO_sim4.pdf",
+        "question": 6,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q7",
@@ -137,7 +199,14 @@
     ],
     "answer": 3,
     "explanation": "A sobrecarga permite repetir o nome do método com lista de tipos de parâmetros diferente.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 7,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q8",
@@ -158,7 +227,14 @@
     ],
     "answer": 3,
     "explanation": "GridLayout(4, 4) divide o espaço em 16 células de tamanho igual. Com setBounds em layout nulo, as posições e tamanhos não se reajustam automaticamente.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 8,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q9",
@@ -178,7 +254,14 @@
     ],
     "answer": 2,
     "explanation": "O membro estático pertence à classe. Campos de instância são mantidos separadamente por objeto.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 9,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-1-q10",
@@ -200,7 +283,14 @@
     "answer": 1,
     "explanation": "B concreta precisa implementar print() sem parâmetros. Declarar print(int) é sobrecarga e não implementa print().",
     "difficulty": "Médio",
-    "code": "public abstract class A {\nprotected int i = 1;\npublic abstract void print();\n}\npublic class B extends A {\npublic void print(int i) {\nSystem.out.println(i);\n}\npublic static void main(String[] args) {\nB b = new B();\nb.print(42);\n}\n}"
+    "code": "public abstract class A {\nprotected int i = 1;\npublic abstract void print();\n}\npublic class B extends A {\npublic void print(int i) {\nSystem.out.println(i);\n}\npublic static void main(String[] args) {\nB b = new B();\nb.print(42);\n}\n}",
+    "references": [
+      {
+        "file": "simulado 4 prova.pdf",
+        "question": 10,
+        "url": "https://drive.google.com/file/d/1ZiawcLEDE_dk4TeGyBddARAi0eaCLZgV/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q1",
@@ -220,7 +310,14 @@
     ],
     "answer": 0,
     "explanation": "Sobrecarga é polimorfismo ad hoc: o compilador escolhe uma assinatura compatível com os argumentos.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 1,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q2",
@@ -239,7 +336,19 @@
     ],
     "answer": 4,
     "explanation": "Herança permite estender uma classe e aproveitar ou especializar o comportamento que ela oferece.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 2,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      },
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 3,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q4",
@@ -261,7 +370,14 @@
     "answer": 2,
     "explanation": "Cada chamada usa a implementação do objeto concreto: retângulo 4 × 5 = 20; triângulo 6 × 3 ÷ 2 = 9. Como a soma é double, a saída é 29.0.",
     "difficulty": "Médio",
-    "code": "abstract class Forma {\nabstract double calcularArea();\n}\nclass Retangulo extends Forma {\ndouble largura = 4, altura = 5;\ndouble calcularArea() {\nreturn largura * altura;\n}\n}\nclass Triangulo extends Forma {\ndouble base = 6, altura = 3;\ndouble calcularArea() {\nreturn (base * altura) / 2;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nForma[] formas = { new Retangulo(), new Triangulo() };\ndouble soma = 0;\nfor (Forma f : formas) {\nsoma += f.calcularArea();\n}\nSystem.out.println(soma);\n}\n}"
+    "code": "abstract class Forma {\nabstract double calcularArea();\n}\nclass Retangulo extends Forma {\ndouble largura = 4, altura = 5;\ndouble calcularArea() {\nreturn largura * altura;\n}\n}\nclass Triangulo extends Forma {\ndouble base = 6, altura = 3;\ndouble calcularArea() {\nreturn (base * altura) / 2;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nForma[] formas = { new Retangulo(), new Triangulo() };\ndouble soma = 0;\nfor (Forma f : formas) {\nsoma += f.calcularArea();\n}\nSystem.out.println(soma);\n}\n}",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 4,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q5",
@@ -281,7 +397,14 @@
     "answer": 1,
     "explanation": "B está declarada abstract e por isso pode deixar print() sem implementação; o erro é tentar instanciar B com new B().",
     "difficulty": "Médio",
-    "code": "public abstract class A {\nprotected int i = 1;\npublic abstract void print();\n}\npublic abstract class B extends A {\npublic void print(int i) {\nSystem.out.println(i);\n}\npublic static void main(String[] args) {\nB b = new B();\nb.print(42);\n}\n}"
+    "code": "public abstract class A {\nprotected int i = 1;\npublic abstract void print();\n}\npublic abstract class B extends A {\npublic void print(int i) {\nSystem.out.println(i);\n}\npublic static void main(String[] args) {\nB b = new B();\nb.print(42);\n}\n}",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 5,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q6",
@@ -301,7 +424,14 @@
     ],
     "answer": 3,
     "explanation": "super(mensagem) passa o texto ao construtor da classe Exception. this(mensagem) chamaria o próprio construtor recursivamente.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 6,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q7",
@@ -322,7 +452,14 @@
     ],
     "answer": 4,
     "explanation": "A subclasse concreta precisa implementar o método abstrato que herdou. A implementação da classe irmã não resolve essa obrigação.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 7,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q8",
@@ -342,7 +479,14 @@
     ],
     "answer": 1,
     "explanation": "A classe define os atributos e o comportamento; cada instância tem seus próprios valores e recebe chamadas de métodos de instância.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 8,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q9",
@@ -365,7 +509,14 @@
     ],
     "answer": 1,
     "explanation": "I a IV descrevem os conceitos corretamente. Uma classe abstrata pode ter métodos com implementação, portanto V é falsa.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 9,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-2-q10",
@@ -386,7 +537,14 @@
     "answer": 3,
     "explanation": "Como são campos de instância, int começa com 0 e a referência Integer começa com null. O println() criado pelo exercício chama print duas vezes.",
     "difficulty": "Médio",
-    "code": "class Test {\nint i;\nInteger j;\nvoid println() {\nSystem.out.print(i);\nSystem.out.print(j);\n}\npublic static void main(String args[]) {\nTest t = new Test();\nt.println();\n}\n}"
+    "code": "class Test {\nint i;\nInteger j;\nvoid println() {\nSystem.out.print(i);\nSystem.out.print(j);\n}\npublic static void main(String args[]) {\nTest t = new Test();\nt.println();\n}\n}",
+    "references": [
+      {
+        "file": "Prova de Programação Orientada a Objetos – POO 2026 2.pdf",
+        "question": 10,
+        "url": "https://drive.google.com/file/d/1Fyp0b0ksyvwngWN02fhci0_auArAqtr2/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q1",
@@ -407,7 +565,14 @@
     "answer": 3,
     "explanation": "MAX tem valor 10 e limite() devolve 20; a soma é 30. Ler uma constante final é permitido.",
     "difficulty": "Médio",
-    "code": "interface Config {\nint MAX = 10;\n}\nclass Servidor implements Config {\nint limite() {\nreturn MAX * 2;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nServidor s = new Servidor();\nSystem.out.println(Config.MAX + s.limite());\n}\n}"
+    "code": "interface Config {\nint MAX = 10;\n}\nclass Servidor implements Config {\nint limite() {\nreturn MAX * 2;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nServidor s = new Servidor();\nSystem.out.println(Config.MAX + s.limite());\n}\n}",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 1,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q2",
@@ -430,7 +595,14 @@
     ],
     "answer": 4,
     "explanation": "I descreve polimorfismo, II descreve herança e III descreve encapsulamento. V também é falsa: classes abstratas admitem métodos concretos.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 2,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q3",
@@ -451,7 +623,14 @@
     ],
     "answer": 0,
     "explanation": "Campos de interface são implicitamente public static final, não campos de instância. Uma referência pode usar a interface como tipo, e default fornece uma implementação.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 3,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q4",
@@ -470,7 +649,14 @@
     ],
     "answer": 2,
     "explanation": "Estender Exception diretamente gera uma checked exception. Ao lançá-la, deve-se tratar a exceção ou declará-la em throws.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 4,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q5",
@@ -492,7 +678,24 @@
     "answer": 2,
     "explanation": "A lista aceita os dois tipos concretos. Dois boletos e um Pix somam 100 + 100 + 50 = 250.0.",
     "difficulty": "Médio",
-    "code": "import java.util.ArrayList;\nimport java.util.List;\ninterface Pagavel {\ndouble valor();\n}\nclass Boleto implements Pagavel {\npublic double valor() {\nreturn 100;\n}\n}\nclass Pix implements Pagavel {\npublic double valor() {\nreturn 50;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nList<Pagavel> lista = new ArrayList<>();\nlista.add(new Boleto());\nlista.add(new Boleto());\nlista.add(new Pix());\ndouble total = 0;\nfor (Pagavel p : lista) total += p.valor();\nSystem.out.println(total);\n}\n}"
+    "code": "import java.util.ArrayList;\nimport java.util.List;\ninterface Pagavel {\ndouble valor();\n}\nclass Boleto implements Pagavel {\npublic double valor() {\nreturn 100;\n}\n}\nclass Pix implements Pagavel {\npublic double valor() {\nreturn 50;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nList<Pagavel> lista = new ArrayList<>();\nlista.add(new Boleto());\nlista.add(new Boleto());\nlista.add(new Pix());\ndouble total = 0;\nfor (Pagavel p : lista) total += p.valor();\nSystem.out.println(total);\n}\n}",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 5,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      },
+      {
+        "file": "Sim_poo.pdf",
+        "question": 1,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      },
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 10,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q6",
@@ -513,7 +716,14 @@
     ],
     "answer": 3,
     "explanation": "BorderLayout distribui componentes em regiões. O centro ocupa o espaço restante e as regiões se reajustam com a janela.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 6,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q7",
@@ -534,7 +744,14 @@
     ],
     "answer": 1,
     "explanation": "Na segunda hierarquia, Canvas e as figuras são classes irmãs. Elas compartilham Figure, mas as figuras não herdam detalhes específicos de Canvas.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 7,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q8",
@@ -553,7 +770,14 @@
     ],
     "answer": 4,
     "explanation": "RuntimeException é unchecked, inclusive NullPointerException. Já uma subclasse direta de Exception é checked. Error normalmente representa uma falha grave.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 8,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q9",
@@ -573,7 +797,14 @@
     ],
     "answer": 2,
     "explanation": "As quatro estão corretas. Generalização e especialização dependem da posição considerada na hierarquia.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 9,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-3-q10",
@@ -592,7 +823,14 @@
     ],
     "answer": 4,
     "explanation": "Alta coesão significa que os membros trabalham para um objetivo comum. Não depende de static, da quantidade de objetos nem de criar dependências adicionais.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "ColabWeb_ POO-2026_2 - 2026_2 - Programação Orientada a Objetos (1).pdf",
+        "question": 10,
+        "url": "https://drive.google.com/file/d/1kig4wuE3yEL-Nl8-op1fz5Y-FJ4u3rYY/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-4-q2",
@@ -613,7 +851,14 @@
     "answer": 1,
     "explanation": "texto() pode chamar o método abstrato conteudo(). Em tempo de execução, o objeto é Aviso e fornece o conteúdo dos colchetes.",
     "difficulty": "Médio",
-    "code": "abstract class Mensagem {\n public String texto() {\n return \"[\" + conteudo() + \"]\";\n }\n public abstract String conteudo();\n}\nclass Aviso extends Mensagem {\n @Override\n public String conteudo() {\n return \"Atenção\";\n }\n}\npublic class Main {\n public static void main(String[] args) {\n Mensagem m = new Aviso();\n System.out.println(m.texto());\n }\n}"
+    "code": "abstract class Mensagem {\n public String texto() {\n return \"[\" + conteudo() + \"]\";\n }\n public abstract String conteudo();\n}\nclass Aviso extends Mensagem {\n @Override\n public String conteudo() {\n return \"Atenção\";\n }\n}\npublic class Main {\n public static void main(String[] args) {\n Mensagem m = new Aviso();\n System.out.println(m.texto());\n }\n}",
+    "references": [
+      {
+        "file": "Sim_poo.pdf",
+        "question": 2,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-4-q3",
@@ -634,7 +879,14 @@
     "answer": 3,
     "explanation": "getConnection fornece Connection; createStatement retorna Statement; executeQuery retorna ResultSet. A questão testa os tipos, não o driver antigo do enunciado.",
     "difficulty": "Médio",
-    "code": "a = DriverManager.getConnection(url, usuario, senha);\nb = a.createStatement();\nc = b.executeQuery(\"SELECT * FROM cliente\");"
+    "code": "a = DriverManager.getConnection(url, usuario, senha);\nb = a.createStatement();\nc = b.executeQuery(\"SELECT * FROM cliente\");",
+    "references": [
+      {
+        "file": "Sim_poo.pdf",
+        "question": 3,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-4-q4",
@@ -655,7 +907,14 @@
     ],
     "answer": 1,
     "explanation": "As classes definem tipos, objetos são instâncias, a herança relaciona tipos e o polimorfismo por inclusão permite usar instâncias de subtipos por um tipo mais geral.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Sim_poo.pdf",
+        "question": 4,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-4-q6",
@@ -674,7 +933,14 @@
     ],
     "answer": 2,
     "explanation": "Um método static pertence à classe. Para acessar um campo de instância, precisa de uma referência a um objeto.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Sim_poo.pdf",
+        "question": 6,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-4-q7",
@@ -695,7 +961,14 @@
     "answer": 0,
     "explanation": "Java passa argumentos por valor. A referência local l passa a apontar para outro objeto, sem afetar lamp; valor também é uma cópia de ajuste.",
     "difficulty": "Médio",
-    "code": "class Lampada {\n int potencia;\n Lampada(int potencia) {\n this.potencia = potencia;\n }\n static void ajustar(Lampada l, int valor) {\n l = new Lampada(valor + 5);\n valor = l.potencia;\n l.potencia += valor;\n }\n public static void main(String[] args) {\n Lampada lamp = new Lampada(20);\n int ajuste = 10;\n ajustar(lamp, ajuste);\n System.out.println(lamp.potencia + \" \" + ajuste);\n }\n}"
+    "code": "class Lampada {\n int potencia;\n Lampada(int potencia) {\n this.potencia = potencia;\n }\n static void ajustar(Lampada l, int valor) {\n l = new Lampada(valor + 5);\n valor = l.potencia;\n l.potencia += valor;\n }\n public static void main(String[] args) {\n Lampada lamp = new Lampada(20);\n int ajuste = 10;\n ajustar(lamp, ajuste);\n System.out.println(lamp.potencia + \" \" + ajuste);\n }\n}",
+    "references": [
+      {
+        "file": "Sim_poo.pdf",
+        "question": 7,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-4-q8",
@@ -716,7 +989,14 @@
     "answer": 2,
     "explanation": "itens[1] guarda um Integer. O cast para String compila a partir de Object, mas falha em tempo de execução.",
     "difficulty": "Médio",
-    "code": "public class Inventario {\n public static void main(String[] args) {\n Object[] itens = new Object[3];\n itens[0] = \"gato\";\n itens[1] = Integer.valueOf(7);\n String s = (String) itens[1];\n System.out.println(s.length());\n }\n}"
+    "code": "public class Inventario {\n public static void main(String[] args) {\n Object[] itens = new Object[3];\n itens[0] = \"gato\";\n itens[1] = Integer.valueOf(7);\n String s = (String) itens[1];\n System.out.println(s.length());\n }\n}",
+    "references": [
+      {
+        "file": "Sim_poo.pdf",
+        "question": 8,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-4-q9",
@@ -735,7 +1015,14 @@
     ],
     "answer": 2,
     "explanation": "A implementação fica escondida, enquanto o método expõe a operação de que o chamador precisa.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "Sim_poo.pdf",
+        "question": 9,
+        "url": "https://drive.google.com/file/d/1RcCQ85fblhjzXAHVmX8Hfg9RDqaUK0TT/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q1",
@@ -756,7 +1043,14 @@
     "answer": 0,
     "explanation": "A atribuição a Integer faz boxing; ao copiar para int, ocorre unboxing. Ambos os campos ficam com valor 2.",
     "difficulty": "Médio",
-    "code": "class Test {\nint i;\nInteger j;\nvoid println() {\nSystem.out.print(i);\nSystem.out.print(j);\n}\npublic static void main(String args[]) {\nTest t = new Test();\nt.j = 2;\nt.i = t.j;\nt.println();\n}\n}"
+    "code": "class Test {\nint i;\nInteger j;\nvoid println() {\nSystem.out.print(i);\nSystem.out.print(j);\n}\npublic static void main(String args[]) {\nTest t = new Test();\nt.j = 2;\nt.i = t.j;\nt.println();\n}\n}",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 1,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q2",
@@ -776,7 +1070,14 @@
     ],
     "answer": 1,
     "explanation": "A classe abstrata concentra o que é comum e não pode ser instanciada diretamente. As subclasses concretas implementam a regra de salário.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 2,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q4",
@@ -797,7 +1098,14 @@
     "answer": 3,
     "explanation": "LIMITE é uma constante implicitamente public static final da interface e pode ser lida na classe que a implementa.",
     "difficulty": "Médio",
-    "code": "interface Config {\nint LIMITE = 10;\n}\nclass Sistema implements Config {\npublic static void main(String[] args) {\nSystem.out.print(LIMITE);\n}\n}"
+    "code": "interface Config {\nint LIMITE = 10;\n}\nclass Sistema implements Config {\npublic static void main(String[] args) {\nSystem.out.print(LIMITE);\n}\n}",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 4,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q5",
@@ -817,7 +1125,14 @@
     ],
     "answer": 3,
     "explanation": "Herança múltipla de classes significa ter mais de uma classe-pai direta. Java não permite isso para classes, mas permite implementar várias interfaces.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 5,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q6",
@@ -838,7 +1153,19 @@
     "answer": 0,
     "explanation": "A idade acima de 150 lança ErroValidacao com código 99, não ErroIdade. O segundo catch imprime B99.",
     "difficulty": "Médio",
-    "code": "class ErroValidacao extends Exception {\nprivate int codigo;\npublic ErroValidacao(String msg, int codigo) {\nsuper(msg);\nthis.codigo = codigo;\n}\npublic int getCodigo() {\nreturn codigo;\n}\n}\nclass ErroIdade extends ErroValidacao {\npublic ErroIdade(int idade) {\nsuper(\"Idade invalida\", idade);\n}\n}\npublic class Cadastro {\nstatic void validar(int idade) throws ErroValidacao {\nif (idade < 0) {\nthrow new ErroIdade(idade);\n}\nif (idade > 150) {\nthrow new ErroValidacao(\"Fora do limite\", 99);\n}\n}\npublic static void main(String[] args) {\ntry {\nvalidar(200);\nSystem.out.print(\"Valido\");\n} catch (ErroIdade e) {\nSystem.out.print(\"A\" + e.getCodigo());\n} catch (ErroValidacao e) {\nSystem.out.print(\"B\" + e.getCodigo());\n}\n}\n}"
+    "code": "class ErroValidacao extends Exception {\nprivate int codigo;\npublic ErroValidacao(String msg, int codigo) {\nsuper(msg);\nthis.codigo = codigo;\n}\npublic int getCodigo() {\nreturn codigo;\n}\n}\nclass ErroIdade extends ErroValidacao {\npublic ErroIdade(int idade) {\nsuper(\"Idade invalida\", idade);\n}\n}\npublic class Cadastro {\nstatic void validar(int idade) throws ErroValidacao {\nif (idade < 0) {\nthrow new ErroIdade(idade);\n}\nif (idade > 150) {\nthrow new ErroValidacao(\"Fora do limite\", 99);\n}\n}\npublic static void main(String[] args) {\ntry {\nvalidar(200);\nSystem.out.print(\"Valido\");\n} catch (ErroIdade e) {\nSystem.out.print(\"A\" + e.getCodigo());\n} catch (ErroValidacao e) {\nSystem.out.print(\"B\" + e.getCodigo());\n}\n}\n}",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 6,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      },
+      {
+        "file": "POO_sim4.pdf",
+        "question": 9,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q7",
@@ -859,7 +1186,19 @@
     ],
     "answer": 2,
     "explanation": "Agregação é uma relação todo–parte sem essa obrigação de ciclo de vida. A questão original foi ajustada porque a alternativa que negava qualquer implementação nas interfaces também era falsa no Java moderno.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 7,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      },
+      {
+        "file": "POO_sim4.pdf",
+        "question": 1,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q8",
@@ -878,7 +1217,14 @@
     ],
     "answer": 1,
     "explanation": "A sobrecarga usa o mesmo nome com assinaturas diferentes. Alterar só o retorno não cria uma assinatura distinta.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 8,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-5-q9",
@@ -899,7 +1245,14 @@
     "answer": 2,
     "explanation": "4 e 6 entram na soma. x e 2.5 não são inteiros válidos e cada um subtrai 1: 4 − 1 + 6 − 1 = 8.",
     "difficulty": "Médio",
-    "code": "public class Soma {\npublic static void main(String[] args) {\nString[] valores = {\"4\", \"x\", \"6\", \"2.5\"};\nint soma = 0;\nfor (int i = 0; i < valores.length; i++) {\ntry {\nsoma += Integer.parseInt(valores[i]);\n} catch (NumberFormatException e) {\nsoma -= 1;\n}\n}\nSystem.out.print(soma);\n}\n}"
+    "code": "public class Soma {\npublic static void main(String[] args) {\nString[] valores = {\"4\", \"x\", \"6\", \"2.5\"};\nint soma = 0;\nfor (int i = 0; i < valores.length; i++) {\ntry {\nsoma += Integer.parseInt(valores[i]);\n} catch (NumberFormatException e) {\nsoma -= 1;\n}\n}\nSystem.out.print(soma);\n}\n}",
+    "references": [
+      {
+        "file": "4 simulado de POO.pdf",
+        "question": 9,
+        "url": "https://drive.google.com/file/d/1N-73zJhsykKn6Q09nIIzhcvIj4am6_k9/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-6-q2",
@@ -920,7 +1273,14 @@
     "answer": 4,
     "explanation": "4 e 6 entram na soma. x e 2.5 lançam NumberFormatException e, nesta variante, cada exceção soma 1: 4 + 1 + 6 + 1 = 12.",
     "difficulty": "Médio",
-    "code": "public class Soma {\npublic static void main(String[] args) {\nString[] valores = {\"4\", \"x\", \"6\", \"2.5\"};\nint soma = 0;\nfor (int i = 0; i < valores.length; i++) {\ntry {\nsoma += Integer.parseInt(valores[i]);\n} catch (NumberFormatException e) {\nsoma += 1;\n}\n}\nSystem.out.print(soma);\n}\n}"
+    "code": "public class Soma {\npublic static void main(String[] args) {\nString[] valores = {\"4\", \"x\", \"6\", \"2.5\"};\nint soma = 0;\nfor (int i = 0; i < valores.length; i++) {\ntry {\nsoma += Integer.parseInt(valores[i]);\n} catch (NumberFormatException e) {\nsoma += 1;\n}\n}\nSystem.out.print(soma);\n}\n}",
+    "references": [
+      {
+        "file": "POO_sim4.pdf",
+        "question": 2,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-6-q3",
@@ -939,7 +1299,14 @@
     ],
     "answer": 1,
     "explanation": "Mesmo nome e mesma lista de tipos já definem a mesma assinatura. Mudar a quantidade, a ordem ou os tipos dos parâmetros pode criar outra assinatura.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "POO_sim4.pdf",
+        "question": 3,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-6-q4",
@@ -960,7 +1327,14 @@
     ],
     "answer": 1,
     "explanation": "Polimorfismo permite comportamentos diferentes sob uma operação comum; ele não exige que as implementações se comportem do mesmo modo.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "POO_sim4.pdf",
+        "question": 4,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-6-q5",
@@ -980,7 +1354,14 @@
     ],
     "answer": 3,
     "explanation": "II, IV e V são verdadeiras: há construtor padrão quando não se declara nenhum; pode haver sobrecarga; construtor não tem tipo de retorno.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "POO_sim4.pdf",
+        "question": 5,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-6-q7",
@@ -999,7 +1380,14 @@
     ],
     "answer": 4,
     "explanation": "A palavra extends cria a relação de herança. Subclasse é o nome da classe derivada, não o nome do mecanismo.",
-    "difficulty": "Médio"
+    "difficulty": "Médio",
+    "references": [
+      {
+        "file": "POO_sim4.pdf",
+        "question": 7,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-6-q8",
@@ -1021,7 +1409,14 @@
     "answer": 2,
     "explanation": "Nesta variante há um boleto e dois Pix: 100 + 50 + 50 = 200. A variável total é double.",
     "difficulty": "Médio",
-    "code": "import java.util.ArrayList;\nimport java.util.List;\ninterface Pagavel {\ndouble valor();\n}\nclass Boleto implements Pagavel {\npublic double valor() {\nreturn 100;\n}\n}\nclass Pix implements Pagavel {\npublic double valor() {\nreturn 50;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nList<Pagavel> lista = new ArrayList<>();\nlista.add(new Boleto());\nlista.add(new Pix());\nlista.add(new Pix());\ndouble total = 0;\nfor (Pagavel p : lista) total += p.valor();\nSystem.out.println(total);\n}\n}"
+    "code": "import java.util.ArrayList;\nimport java.util.List;\ninterface Pagavel {\ndouble valor();\n}\nclass Boleto implements Pagavel {\npublic double valor() {\nreturn 100;\n}\n}\nclass Pix implements Pagavel {\npublic double valor() {\nreturn 50;\n}\n}\npublic class Teste {\npublic static void main(String[] args) {\nList<Pagavel> lista = new ArrayList<>();\nlista.add(new Boleto());\nlista.add(new Pix());\nlista.add(new Pix());\ndouble total = 0;\nfor (Pagavel p : lista) total += p.valor();\nSystem.out.println(total);\n}\n}",
+    "references": [
+      {
+        "file": "POO_sim4.pdf",
+        "question": 8,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "pp4-6-q10",
@@ -1042,6 +1437,13 @@
     "answer": 2,
     "explanation": "A referência r tem tipo Robo e o método parar() existe nessa classe. Implementar Movel não impede declarar métodos adicionais.",
     "difficulty": "Médio",
-    "code": "interface Movel {\nvoid mover();\n}\nclass Robo implements Movel {\npublic void mover() {\nSystem.out.print(\"M\");\n}\npublic void parar() {\nSystem.out.print(\"P\");\n}\npublic static void main(String[] args) {\nRobo r = new Robo();\nr.parar();\n}\n}"
+    "code": "interface Movel {\nvoid mover();\n}\nclass Robo implements Movel {\npublic void mover() {\nSystem.out.print(\"M\");\n}\npublic void parar() {\nSystem.out.print(\"P\");\n}\npublic static void main(String[] args) {\nRobo r = new Robo();\nr.parar();\n}\n}",
+    "references": [
+      {
+        "file": "POO_sim4.pdf",
+        "question": 10,
+        "url": "https://drive.google.com/file/d/1MW7QsLk4zozdX9pIWyUQ-T1XpqyVuFLp/view?usp=drivesdk"
+      }
+    ]
   }
 ]
